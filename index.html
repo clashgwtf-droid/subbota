@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>🍴 Меню — Баня Subbota</title>
+  <!-- Иконки Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      padding-top: 80px;
+      display: flex;
+      flex-direction: column;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://welcometoural.ru/storage/8973/banya-v-lesu1.jpg') no-repeat center center/cover;
+      filter: blur(6px) brightness(0.6);
+      z-index: -1;
+    }
+    h1 {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 10px;
+      color: #f1c40f;
+      text-shadow: 0 0 15px rgba(241,196,15,0.7);
+    }
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 12px 20px;
+      z-index: 1000;
+    }
+    nav a {
+      text-decoration: none;
+      color: #f1c40f;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+    }
+    nav a:hover {
+      background: #f1c40f;
+      color: #000;
+      transform: translateY(-2px);
+    }
+    .menu { width: 100%;  max-width: 1200px; margin: auto; padding-bottom: 120px; flex: 1; }
+    .category {
+      margin: 20px auto;
+      border-radius: 20px;  /* делаем закругления больше */
+      overflow: hidden;
+      width: 100%;
+      max-width: 1100px;    /* ограничиваем ширину, чтобы было аккуратно */
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6); /* более мягкая тень */
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      background: rgba(0, 0, 0, 0.10);
+      opacity: 0.95;;
+}
+    .category:hover { transform: scale(1.02); opacity: 1; }
+    .category-header {
+      position: relative;
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 12px rgba(0,0,0,0.8);
+      border-bottom: 3px solid rgba(255,255,255,0.2);
+    }
+    .category-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+    .category-header span {
+      position: relative;
+      z-index: 2;
+    }
+    .items {
+      max-height: 0;
+      overflow: hidden;
+      background: rgba(0,0,0,0.6);
+      transition: max-height 0.6s ease;
+    }
+    .open .items { max-height: 1000px; }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      font-size: 18px;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.4s ease;
+    }
+    .open .item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .item:last-child { border-bottom: none; }
+    /* Плавающая кнопка WhatsApp */
+    .order-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 14px 26px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #25d366;              /* зелёный текст и иконка */
+      background: transparent;     /* прозрачный фон */
+      border: 2px solid #25d366;   /* зелёная рамка */
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .order-btn i { font-size: 22px; }
+    .order-btn:hover {
+      background: #1ebe5a;
+      transform: scale(1.1);
+    }
+    /* Футер */
+    footer {
+      background: rgba(0,0,0,0.8);
+      padding: 20px;
+      text-align: center;
+      color: #ddd;
+      font-size: 16px;
+      margin-top: auto;
+    }
+    footer p { margin: 6px 0; }
+    .social-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .social-links a {
+      color: #fff;
+      font-size: 22px;
+      transition: transform 0.2s, color 0.3s;
+    }
+    .social-links a:hover { transform: scale(1.2); }
+    .social-links a.instagram:hover { color: #e1306c; }
+    .social-links a.whatsapp:hover { color: #25d366; }
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      h2 { font-size: 20px; }
+      nav { flex-wrap: wrap; gap: 8px; }
+      nav a { font-size: 14px; padding: 6px 10px; }
+      .category-header { font-size: 20px; height: 150px; }
+      .item { font-size: 16px; padding: 10px 15px; }
+      .order-btn { font-size: 18px; padding: 12px 20px; bottom: 15px; right: 15px; }
+      .order-btn i { font-size: 20px; }
+      footer { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#pies">Пироги сладкие</a>
+    <a href="#quiche">Киш</a>
+    <a href="#meat">Пироги мясные</a>
+    <a href="#samsa">Самса</a>
+    <a href="#cake">Торты</a>
+    <a href="#pizza">Пицца</a>
+    <a href="#extras">Дополнительно</a>
+  </nav>
+
+  <h1>Баня "Subbota"</h1>
+  <h2>🍴 Меню</h2>
+
+  <div class="menu">
+
+    <!-- Пироги сладкие -->
+    <div id="pies" class="category">
+      <div class="category-header" style="background-image: url('https://pirogoff.ee/wp-content/uploads/2023/10/%D1%81%D0%BB%D0%B8%D0%B2%D0%B0-4-scaled.jpg');">
+        <span>🍰 Пироги сладкие</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Яблочный</span><span>7500 тг / 4500 тг</span></div>
+        <div class="item"><span>Курага</span><span>7500 тг / 4500 тг</span></div>
+        <div class="item"><span>Чернослив</span><span>7500 тг / 4500 тг</span></div>
+        <div class="item"><span>Творожный</span><span>7500 тг / 4500 тг</span></div>
+        <div class="item"><span>Восточный</span><span>10500 тг / 6000 тг</span></div>
+        <div class="item"><span>Рогалики</span><span>4000 тг / кг</span></div>
+        <div class="item"><span>Капкейки</span><span>6000 тг / 18 шт</span></div>
+      </div>
+    </div>
+
+    <!-- Киш -->
+    <div id="quiche" class="category">
+      <div class="category-header" style="background-image: url('https://www.vsegdavkusno.ru/assets/images/recipes/1592/kish-s-gribami-syrom-i-lukom-poreem-recept.jpg');">
+        <span>🥧 Киш (заливной пирог)</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Киш с курицей</span><span>8500 тг / 5500 тг</span></div>
+        <div class="item"><span>Киш курица, грибы</span><span>9000 тг / 6000 тг</span></div>
+        <div class="item"><span>Киш рубленое мясо</span><span>9500 тг / 6500 тг</span></div>
+        <div class="item"><span>Киш с фаршем</span><span>8500 тг / 5500 тг</span></div>
+        <div class="item"><span>Киш сёмга, брокколи</span><span>12500 тг / 7500 тг</span></div>
+      </div>
+    </div>
+
+    <!-- Пироги мясные -->
+    <div id="meat" class="category">
+      <div class="category-header" style="background-image: url('https://shuba.life/static/content/thumbs/1824x912/7/63/milfsw---c2x1x50px50p-up--7e8aeadf2dad08c06eedc2c530456637.jpg');">
+        <span>🍖 Пироги мясные</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Пирог рубленое мясо</span><span>5500 тг / 6500 тг</span></div>
+        <div class="item"><span>Пирог рубленое мясо, грибы</span><span>5700 тг / 6700 тг</span></div>
+        <div class="item"><span>Пирог с фаршем</span><span>5000 тг / 6000 тг</span></div>
+        <div class="item"><span>Пирог фарш, капуста</span><span>5000 тг / 6000 тг</span></div>
+        <div class="item"><span>Пирог фарш, рис</span><span>5000 тг / 6000 тг</span></div>
+        <div class="item"><span>Пирог с курицей</span><span>5000 тг / 6000 тг</span></div>
+        <div class="item"><span>Пирог курица, грибы</span><span>5200 тг / 6200 тг</span></div>
+        <div class="item"><span>Пирог рыба, рис</span><span>5200 тг / 6200 тг</span></div>
+        <div class="item"><span>Пирог капуста</span><span>4500 тг / 5500 тг</span></div>
+      </div>
+    </div>
+
+    <!-- Самса -->
+    <div id="samsa" class="category">
+      <div class="category-header" style="background-image: url('https://images.gastronom.ru/nRtzzmMLCzsx35lUg8b9wMGekzCaDQ5nv4hKXm7vJJE/pr:recipe-preview-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzhmNmY1ODI1LThkYzctNDczYS04NWJiLTUyNDQyMjU1YWMyZC5qcGc.webp');">
+        <span>🥟 Самса</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Самса с курицей</span><span>230 тг / 1 шт</span></div>
+        <div class="item"><span>Самса с фаршем</span><span>230 тг / 1 шт</span></div>
+        <div class="item"><span>Самса рубленое мясо</span><span>250 тг / 1 шт</span></div>
+        <div class="item"><span>Минимальный заказ</span><span>от 20 шт одного вида</span></div>
+      </div>
+    </div>
+
+    <!-- Торты -->
+    <div id="cake" class="category">
+      <div class="category-header" style="background-image: url('https://shuba.life/static/content/thumbs/1824x912/1/ed/jdalt3---c2x1x50px50p-up--45cfa0cd8150487ff1732f0ea94a6ed1.jpg');">
+        <span>🎂 Торты</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Медовый</span><span>5000 тг / кг</span></div>
+        <div class="item"><span>День и ночь</span><span>5000 тг / кг</span></div>
+        <div class="item"><span>Дамские пальчики</span><span>5000 тг / кг</span></div>
+        <div class="item"><span>Пища богов</span><span>5000 тг / кг</span></div>
+        <div class="item"><span>Наполеон</span><span>5000 тг / кг</span></div>
+        <div class="item"><span>Муравейник</span><span>5000 тг / кг</span></div>
+        <div class="item"><span>Молочная девочка</span><span>5500 тг / кг</span></div>
+        <div class="item"><span>Красный бархат</span><span>5500 тг / кг</span></div>
+        <div class="item"><span>Тирамису</span><span>6500 тг / кг</span></div>
+      </div>
+    </div>
+
+    <!-- Пицца -->
+    <div id="pizza" class="category">
+      <div class="category-header" style="background-image: url('https://images.gastronom.ru/B42dajoZbryPCH4GUJ8lbr7bAxq8Qc_iT7yiL2NgXgk/pr:article-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2M3NWE0ODg3LTM1OTgtNDliNC05ODZiLTgyNGYwM2E2NmEwMi5qcGc.webp');">
+        <span>🍕 Пицца</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Пицца с курицей</span><span>6000 тг</span></div>
+        <div class="item"><span>Пицца с фаршем</span><span>6000 тг</span></div>
+        <div class="item"><span>Пицца курица, грибы</span><span>6500 тг</span></div>
+        <div class="item"><span>Пицца колбаса</span><span>6500 тг</span></div>
+        <div class="item"><span>Пицца рубленое мясо</span><span>7000 тг</span></div>
+      </div>
+    </div>
+
+    <!-- Дополнительно -->
+    <div id="extras" class="category">
+      <div class="category-header" style="background-image: url('https://cosori.ru/media/posters/recipe/c5hcmculrgut2jup4dtqu27c1j8dk8td.jpg');">
+        <span>🍗 Дополнительно</span>
+      </div>
+      <div class="items">
+        <div class="item"><span>Наггетсы</span><span>7000 тг / 1 кг</span></div>
+        <div class="item"><span>Рыба в кляре</span><span>8500 тг / 1 кг</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Кнопка WhatsApp -->
+  <a href="https://wa.me/77716599041" class="order-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i> Заказать в WhatsApp
+  </a>
+
+  <!-- Футер -->
+  <footer>
+    <p>📍 Адрес: ул. Бакинская, 5</p>
+    <p>📞 Телефон: <a href="tel:+77716599041" style="color:#f1c40f;">+7 771 659 90 41</a></p>
+    <p>🕐 Работаем 24/7</p>
+    <div class="social-links">
+      <a href="https://wa.me/77716599041" class="whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/stories/banya_subbota/3724186215672269777" class="instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.category').forEach(cat => {
+      cat.addEventListener('click', () => {
+        cat.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
